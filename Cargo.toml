@@ -1,0 +1,44 @@
+[workspace]
+members = [
+    "yush",
+]
+default-members = [
+    "yush",
+]
+resolver = "2"
+
+[workspace.dependencies]
+axum = "0.8"
+console_error_panic_hook = "0.1.7"
+console_log = "1.0"
+clap = "4.2.2"
+dotenvy = "0.15.0"
+gloo-net = "0.6.0"
+js-sys = "0.3.69"
+lazy_static = "1.5"
+leptos = "0.8.2"
+leptos_axum = "0.8.2"
+leptos_meta = "0.8.2"
+leptos_router = "0.8.2"
+log = "0.4.22"
+num-format = { version = "0.4.4", default-features = false }
+reqwest = "0.12.5"
+send_wrapper = "0.6.0"
+serde = "1.0"
+thiserror = "1.0"
+tokio = "1.39"
+tower = "0.4.13"
+tower-http = "0.5.2"
+wasm-bindgen = "0.2.104"
+web-sys = "0.3.69"
+
+# Defines a size-optimized profile for the WASM bundle in release mode
+[profile.wasm-release]
+inherits = "release"
+opt-level = 'z'
+lto = true
+codegen-units = 1
+panic = "abort"
+
+[profile.release]
+panic = "abort"
