@@ -174,11 +174,11 @@ pub fn BlobListing() -> impl IntoView {
     let blobs = expect_context::<Memo<Arc<Vec<Arc<Blob>>>>>();
 
     let article_listing = move || {
-        let conf = &conf.as_ref();
+        let conf = conf.clone();
         blobs.get().iter()
             .map(move |blob| {
                 view! {
-                    <VideoPreview conf blob=&blob/>
+                    <VideoPreview conf=conf.clone() blob=blob.clone()/>
                 }
             })
             .collect_view()
@@ -287,7 +287,7 @@ pub fn View() -> impl IntoView {
 }
 
 #[component]
-pub fn VideoPreview<'a>(conf: &'a Conf, blob: &'a Blob) -> impl IntoView {
+pub fn VideoPreview(conf: Arc<Conf>, blob: Arc<Blob>) -> impl IntoView {
     let filename = PathBuf::from(&blob.filename);
     let host_root = &conf.host_root;
     let preview_placeholder = conf.preview_aspect_ratio.map(|r| {
