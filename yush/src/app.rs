@@ -11,9 +11,10 @@ use leptos_router::{
 };
 use num_format::{Buffer, Locale};
 use send_wrapper::SendWrapper;
+use yush_core::{Blob, Blobs};
 
 use crate::{
-    api::{Blob, Blobs, fetch_api},
+    api::fetch_api,
     conf::Conf,
 };
 

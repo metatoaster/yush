@@ -33,6 +33,7 @@ tower = { workspace = true, optional = true }
 tower-http = { workspace = true, features = ["fs"], optional = true }
 wasm-bindgen = { workspace = true }
 web-sys = { workspace = true, features = [ "Document", "Event", "EventTarget", "HtmlVideoElement", "Performance", "Window" ], optional = true }
+yush-core = { workspace = true }
 
 [features]
 hydrate = [

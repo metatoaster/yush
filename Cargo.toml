@@ -1,13 +1,17 @@
 [workspace]
 members = [
     "yush",
+    "yush-core",
 ]
 default-members = [
     "yush",
+    "yush-core",
 ]
 resolver = "2"
 
 [workspace.dependencies]
+yush-core = { path = "./yush-core" }
+
 axum = "0.8"
 console_error_panic_hook = "0.1.7"
 console_log = "1.0"
