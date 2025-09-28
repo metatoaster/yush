@@ -57,7 +57,7 @@ pub fn App() -> impl IntoView {
     provide_context(OnceResource::new(
         SendWrapper::new(async move {
             let host_root = conf.await.map(|conf| conf.host_root).unwrap_or_default();
-            fetch_api::<Blobs>(&format!("{host_root}/index.json")).await
+            fetch_api::<Blobs>(&format!("{host_root}/yush.json")).await
         })
     ));
     provide_context(conf);
