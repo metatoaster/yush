@@ -242,7 +242,7 @@ pub fn View() -> impl IntoView {
             }
         });
         let title = format!("{} - {APPNAME}", blob.title);
-        let thumb = format!("{host_root}thumbs/{}", blob.title);
+        let thumb = format!("{host_root}{}", blob.preview);
         let kilobytes = {
             let mut buf = Buffer::default();
             buf.write_formatted(&(blob.size / 1000), &Locale::en);
@@ -306,7 +306,7 @@ pub fn VideoPreview(conf: Arc<Conf>, blob: Arc<Blob>) -> impl IntoView {
             .expect("extension was checked")
             .to_string_lossy()
             .replace(' ', "_");
-        let preview_src = format!("{host_root}thumbs/{}", blob.title);
+        let preview_src = format!("{host_root}{}", blob.preview);
         let duration = blob.kind.as_video()
             .expect("this should have been a video")
             .len;
