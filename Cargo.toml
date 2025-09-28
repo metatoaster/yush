@@ -12,7 +12,7 @@ default-members = [
 resolver = "2"
 
 [workspace.dependencies]
-yush-core = { path = "./yush-core" }
+yush-core = { path = "./yush-core", version = "0.0.1" }
 
 anyhow = "1.0"
 axum = "0.8"

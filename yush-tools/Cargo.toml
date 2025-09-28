@@ -2,6 +2,12 @@
 name = "yush-tools"
 version = "0.0.1"
 edition = "2024"
+authors = ["Tommy Yu <y@metatoaster.com>"]
+license = "AGPL-3.0"
+repository = "https://github.com/metatoaster/yush"
+description = "Yush Tools"
+readme = "README.md"
+rust-version = "1.85"
 
 [dependencies]
 anyhow = { workspace = true }
