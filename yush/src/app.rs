@@ -7,7 +7,7 @@ use leptos_router::{
     hooks::use_params,
     nested_router::Outlet,
     params::Params,
-    ParamSegment, SsrMode, StaticSegment,
+    AsPath, ParamSegment, SsrMode, StaticSegment,
 };
 use num_format::{Buffer, Locale};
 use send_wrapper::SendWrapper;
@@ -18,6 +18,8 @@ use crate::{
 };
 
 static APPNAME: &str = "Yush Media Frontend";
+static LEPTOS_SITE_PKG_DIR: Option<&'static str> = option_env!("LEPTOS_SITE_PKG_DIR");
+static YUSH_SITE_ROOT: Option<&'static str> = option_env!("YUSH_SITE_ROOT");
 
 pub fn shell(options: LeptosOptions) -> impl IntoView {
     view! {
@@ -60,14 +62,17 @@ pub fn App() -> impl IntoView {
     ));
     provide_context(conf);
 
+    let site_pkg_dir = LEPTOS_SITE_PKG_DIR.unwrap_or("pkg");
+    let yush_site_root = YUSH_SITE_ROOT.unwrap_or("");
+
     view! {
-        <Stylesheet id="leptos" href="/pkg/yush.css"/>
+        <Stylesheet id="leptos" href=format!("/{site_pkg_dir}/yush.css")/>
         <Title text=APPNAME/>
         <Meta name="color-scheme" content="dark light"/>
         <Router>
             <main>
                 <Routes fallback>
-                    <YushRoutes/>
+                    <YushRoutes yush_site_root/>
                 </Routes>
             </main>
         </Router>
@@ -75,9 +80,12 @@ pub fn App() -> impl IntoView {
 }
 
 #[component]
-pub fn YushRoutes() -> impl leptos_router::MatchNestedRoutes + Clone {
+pub fn YushRoutes<T>(yush_site_root: T) -> impl leptos_router::MatchNestedRoutes + Clone
+where
+    T: AsPath + Clone + Send + Sync + 'static,
+{
     view! {
-        <ParentRoute path=StaticSegment("yush") view=Container ssr=SsrMode::Async>
+        <ParentRoute path=StaticSegment(yush_site_root) view=Container ssr=SsrMode::Async>
             <Route path=StaticSegment("/") view=ListingMeta/>
             <ParentRoute path=ParamSegment("id") view=Top>
                 <Route path=StaticSegment("/") view=View/>

@@ -6,6 +6,9 @@ edition = "2021"
 [lib]
 crate-type = ["cdylib", "rlib"]
 
+[build-dependencies]
+dotenvy = { workspace = true }
+
 [dependencies]
 axum = { workspace = true, optional = true }
 console_error_panic_hook = { workspace = true }
